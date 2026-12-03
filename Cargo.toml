@@ -13,7 +13,7 @@ rust-version = "1.85.0"
 
 [workspace.dependencies]
 base64 = { version = "0.23.1" }
-bytes = { version = "1.11" }
+bytes = { version = "1.12.2" }
 caramelo = "0.1.5"
 cookie = { version = "0.18.1" }
 deboa = { version = "0.1.5" }
@@ -21,22 +21,22 @@ deboa-test-utils = { path = "deboa-test-utils" }
 env_logger = "0.11.11"
 futures = { version = "0.3.34" }
 futures-util = { version = "0.3.31", default-features = false }
-hashbrown = "0.17.1"
-http = "1"
+hashbrown = "0.17.2"
+http = "1.6.0"
 http-body-util = "0.1"
-hyper = { version = "1.11.1", features = ["client"], default-features = false }
-hyper-body-utils = { version = "0.1.18", default-features = false }
+hyper = { version = "1.13.0", features = ["client"], default-features = false }
+hyper-body-utils = { version = "0.1.20", default-features = false }
 hyper-util = { version = "0.1.20", features = [
   "client",
   "http1",
   "tokio",
 ], default-features = false }
 multer = "3.1.0"
-rand = "0.10.2"
-rstest = "0.29.0"
+rand = "0.10.4"
+rstest = "0.29.1"
 serde = { version = "1.0.217", features = ["derive"] }
 tackle = { version = "0.1.1" }
-url = "2.5.8"
+url = "2.5.9"
 
 [profile.test]
 lto = false

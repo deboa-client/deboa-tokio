@@ -46,6 +46,22 @@ pub(crate) fn ssl_client() -> Client {
         .build()
 }
 
+#[cfg(any(feature = "rust-tls", feature = "native-tls"))]
+#[fixture]
+pub(crate) fn ssl_client_no_cert() -> Client {
+    let interface = std::env::var("INTERFACE").unwrap_or_else(|_| "0.0.0.0".to_string());
+    let addr = interface.parse::<IpAddr>();
+    let addr = match addr {
+        Ok(addr) => addr,
+        Err(e) => panic!("Could not parse IP address: {}", e),
+    };
+
+    Client::builder()
+        .bind_addr(addr)
+        .prior_knowledge(true)
+        .build()
+}
+
 #[cfg(not(any(feature = "rust-tls", feature = "native-tls")))]
 pub(crate) fn plain_client() -> Client {
     let interface = std::env::var("INTERFACE").unwrap_or_else(|_| "0.0.0.0".to_string());
@@ -94,14 +110,12 @@ pub async fn tls_mock_server() -> EasyHttpMock<VetisAdapter> {
         .build();
 
     let server = EasyHttpMock::new(config);
-    let server = match server {
+    match server {
         Ok(server) => server,
         Err(err) => {
             panic!("Failed to create mock server: {}", err);
         }
-    };
-
-    server
+    }
 }
 
 #[cfg(not(any(feature = "rust-tls", feature = "native-tls")))]

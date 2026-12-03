@@ -10,23 +10,13 @@ use rustls::{
 };
 use std::sync::Arc;
 
+#[derive(Default)]
 /// Builder for TLS connections using rustls
 pub(super) struct TlsConnectionBuilder<'a> {
     identity: Option<&'a DeboaIdentity>,
     certificate: Option<&'a DeboaCertificate>,
     skip_server_verification: bool,
     alpn: Vec<Vec<u8>>,
-}
-
-impl Default for TlsConnectionBuilder<'_> {
-    fn default() -> Self {
-        Self {
-            identity: None,
-            certificate: None,
-            skip_server_verification: false,
-            alpn: Vec::new(),
-        }
-    }
 }
 
 impl<'a> TlsConnectionBuilder<'a> {
@@ -63,7 +53,7 @@ impl<'a> TlsConnectionBuilder<'a> {
                 ClientConfig::builder()
                     .dangerous()
                     .with_custom_certificate_verifier(Arc::new(
-                        deboa_tls::rustls::verify::SkipServerVerification::default(),
+                        deboa_tls::rustls::verify::SkipServerVerification,
                     ))
                     .with_no_client_auth()
             } else {
@@ -75,7 +65,7 @@ impl<'a> TlsConnectionBuilder<'a> {
 
                     let mut root_store =
                         rustls::RootCertStore { roots: webpki_roots::TLS_SERVER_ROOTS.to_vec() };
-                    let config = if let Some(ca) = self.certificate {
+                    if let Some(ca) = self.certificate {
                         let cert = ca
                             .try_into()
                             .map_err(|e| {
@@ -98,9 +88,7 @@ impl<'a> TlsConnectionBuilder<'a> {
                         config.with_root_certificates(root_store)
                     } else {
                         config.with_root_certificates(root_store)
-                    };
-
-                    config
+                    }
                 };
 
                 #[cfg(feature = "__platform_rustls_verifier")]
@@ -137,7 +125,9 @@ impl<'a> TlsConnectionBuilder<'a> {
 
                 config.enable_early_data = true;
 
-                config.alpn_protocols = self.alpn;
+                if !self.alpn.is_empty() {
+                    config.alpn_protocols = self.alpn;
+                }
 
                 config
             }

@@ -197,7 +197,7 @@ async fn create_connection<'a>(
     }
 }
 
-pub(crate) async fn plain_stream_connect<'a>(ip: &IpAddr, port: u16) -> Result<TcpStream> {
+pub(crate) async fn plain_stream_connect(ip: &IpAddr, port: u16) -> Result<TcpStream> {
     let stream = TcpStream::connect(format!("{}:{}", ip, port))
         .await
         .map_err(|e| DeboaError::Connection(ConnectionError::Tcp { message: e.to_string() }))?;
