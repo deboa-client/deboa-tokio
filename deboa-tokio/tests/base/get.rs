@@ -1,5 +1,5 @@
 #![allow(unused_variables)]
-use crate::common::helpers::{create_client, create_server, protocol_version};
+use crate::common::helpers::{create_client, create_server, protocol_version, ssl_client_no_cert};
 use deboa::TestResult;
 #[cfg(feature = "rust-tls")]
 use deboa::cert::IdentityExt as _;
@@ -27,6 +27,15 @@ async fn test_get_http(
         protocol_version,
     )
     .await
+}
+
+#[rstest]
+#[tokio::test]
+async fn test_get_multiple(
+    ssl_client_no_cert: Client,
+    protocol_version: http::Version,
+) -> TestResult<()> {
+    deboa_test_utils::base::get::test_get_multiple(&ssl_client_no_cert, protocol_version).await
 }
 
 #[rstest]
