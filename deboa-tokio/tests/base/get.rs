@@ -210,3 +210,28 @@ async fn test_fetch_from_str(
     )
     .await
 }
+
+#[rstest]
+#[tokio::test]
+async fn test_get_brotli_compressed(create_client: Client) -> TestResult<()> {
+    deboa_test_utils::base::get::test_get_brotli_compressed(&create_client, "brotli", "br").await
+}
+
+#[rstest]
+#[tokio::test]
+async fn test_get_gzip_compressed(create_client: Client) -> TestResult<()> {
+    deboa_test_utils::base::get::test_get_brotli_compressed(&create_client, "gzip", "gzip").await
+}
+
+#[rstest]
+#[tokio::test]
+async fn test_get_zstd_compressed(create_client: Client) -> TestResult<()> {
+    deboa_test_utils::base::get::test_get_brotli_compressed(&create_client, "zstd", "zstd").await
+}
+
+#[rstest]
+#[tokio::test]
+async fn test_get_deflate_compressed(create_client: Client) -> TestResult<()> {
+    deboa_test_utils::base::get::test_get_brotli_compressed(&create_client, "deflate", "deflate")
+        .await
+}
