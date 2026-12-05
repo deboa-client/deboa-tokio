@@ -50,7 +50,7 @@ repos:
         args: ["--fix"]
 
   - repo: https://github.com/EmbarkStudios/cargo-deny
-    rev: 0.22.2 # choose your preferred tag
+    rev: 0.22.3 # choose your preferred tag
     hooks:
       - id: cargo-deny
         args: ["--all-features", "check"]
