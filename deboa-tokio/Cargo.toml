@@ -13,7 +13,12 @@ publish = true
 rust-version.workspace = true
 
 [package.metadata.cargo-machete]
-ignored = ["deboa-ws", "rustls-graviola", "rustls-symcrypt", "rustls-native-certs"]
+ignored = [
+  "deboa-ws",
+  "rustls-graviola",
+  "rustls-symcrypt",
+  "rustls-native-certs",
+]
 
 [package.metadata.docs.rs]
 features = [
@@ -36,17 +41,37 @@ default = [
   "brotli",
   "deflate",
   "gzip",
-  "zstd"
+  "zstd",
 ]
 
 cookies = ["deboa/cookie"]
 multipart = ["deboa-multipart/multi-threaded"]
 
 # compression
-brotli = ["async-compression/brotli", "dep:futures-util", "dep:tokio-util"]
-deflate = ["async-compression/zlib", "dep:futures-util", "dep:tokio-util"]
-gzip = ["async-compression/gzip", "dep:futures-util", "dep:tokio-util"]
-zstd = ["async-compression/zstd", "dep:futures-util", "dep:tokio-util"]
+brotli = [
+  "async-compression/brotli",
+  "dep:futures-util",
+  "dep:tokio-util",
+  "deboa/brotli",
+]
+deflate = [
+  "async-compression/zlib",
+  "dep:futures-util",
+  "dep:tokio-util",
+  "deboa/deflate",
+]
+gzip = [
+  "async-compression/gzip",
+  "dep:futures-util",
+  "dep:tokio-util",
+  "deboa/gzip",
+]
+zstd = [
+  "async-compression/zstd",
+  "dep:futures-util",
+  "dep:tokio-util",
+  "deboa/zstd",
+]
 
 # tls
 rust-tls = [
@@ -100,15 +125,18 @@ deboa.workspace = true
 deboa-h3 = { workspace = true, optional = true }
 deboa-multipart = { workspace = true }
 deboa-tls = { workspace = true }
-deboa-ws =  { workspace = true, optional = true, default-features = false }
+deboa-ws = { workspace = true, optional = true, default-features = false }
 futures = { workspace = true, optional = true, default-features = false }
 futures-util = { workspace = true, optional = true }
 h3 = { workspace = true, optional = true, default-features = false }
-h3-quinn = { workspace = true, optional = true , default-features = false }
+h3-quinn = { workspace = true, optional = true, default-features = false }
 hashbrown = { workspace = true }
 http.workspace = true
 http-body-util.workspace = true
-hyper = { workspace = true, features = ["client", "http1"], default-features = false }
+hyper = { workspace = true, features = [
+  "client",
+  "http1",
+], default-features = false }
 hyper-body-utils.workspace = true
 hyper-util.workspace = true
 log = { workspace = true }
