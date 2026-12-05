@@ -31,11 +31,8 @@ async fn test_get_http(
 
 #[rstest]
 #[tokio::test]
-async fn test_get_multiple(
-    ssl_client_no_cert: Client,
-    protocol_version: http::Version,
-) -> TestResult<()> {
-    deboa_test_utils::base::get::test_get_multiple(&ssl_client_no_cert, protocol_version).await
+async fn test_get_multiple(ssl_client_no_cert: Client) -> TestResult<()> {
+    deboa_test_utils::base::get::test_get_multiple(&ssl_client_no_cert).await
 }
 
 #[rstest]
