@@ -119,20 +119,25 @@ impl DeboaConnection {
                     })?
                     .into_parts();
 
-                if cfg!(any(
+                #[cfg(any(
                     feature = "brotli",
                     feature = "zstd",
                     feature = "gzip",
                     feature = "deflate"
-                )) {
-                    let body = decode_body_if_needed(&parts.headers, body).await?;
+                ))]
+                {
+                    let body =
+                        decode_body_if_needed(&parts.headers, HttpBody::incoming(body)).await?;
                     Ok(DeboaResponse::new(http::Response::from_parts(parts, body)))
-                } else {
-                    Ok(DeboaResponse::new(http::Response::from_parts(
-                        parts,
-                        HttpBody::incoming(body),
-                    )))
                 }
+
+                #[cfg(not(any(
+                    feature = "brotli",
+                    feature = "zstd",
+                    feature = "gzip",
+                    feature = "deflate"
+                )))]
+                Ok(DeboaResponse::new(http::Response::from_parts(parts, HttpBody::incoming(body))))
             }
             #[cfg(feature = "http2")]
             DeboaConnection::Http2(conn) => {
@@ -145,20 +150,25 @@ impl DeboaConnection {
                     })?
                     .into_parts();
 
-                if cfg!(any(
+                #[cfg(any(
                     feature = "brotli",
                     feature = "zstd",
                     feature = "gzip",
                     feature = "deflate"
-                )) {
-                    let body = decode_body_if_needed(&parts.headers, body).await?;
+                ))]
+                {
+                    let body =
+                        decode_body_if_needed(&parts.headers, HttpBody::incoming(body)).await?;
                     Ok(DeboaResponse::new(http::Response::from_parts(parts, body)))
-                } else {
-                    Ok(DeboaResponse::new(http::Response::from_parts(
-                        parts,
-                        HttpBody::incoming(body),
-                    )))
                 }
+
+                #[cfg(not(any(
+                    feature = "brotli",
+                    feature = "zstd",
+                    feature = "gzip",
+                    feature = "deflate"
+                )))]
+                Ok(DeboaResponse::new(http::Response::from_parts(parts, HttpBody::incoming(body))))
             }
             #[cfg(feature = "http3")]
             DeboaConnection::Http3(conn) => {
@@ -171,20 +181,24 @@ impl DeboaConnection {
                     })?
                     .into_parts();
 
-                if cfg!(any(
+                #[cfg(any(
                     feature = "brotli",
                     feature = "zstd",
                     feature = "gzip",
                     feature = "deflate"
-                )) {
+                ))]
+                {
                     let body = decode_body_if_needed(&parts.headers, body).await?;
                     Ok(DeboaResponse::new(http::Response::from_parts(parts, body)))
-                } else {
-                    Ok(DeboaResponse::new(http::Response::from_parts(
-                        parts,
-                        HttpBody::incoming(body),
-                    )))
                 }
+
+                #[cfg(not(any(
+                    feature = "brotli",
+                    feature = "zstd",
+                    feature = "gzip",
+                    feature = "deflate"
+                )))]
+                Ok(DeboaResponse::new(http::Response::from_parts(parts, body)))
             }
             #[allow(unreachable_patterns, clippy::needless_return)]
             _ => {
@@ -238,7 +252,7 @@ impl<Sender, ReqBody, ResBody> BaseHttpConnection<Sender, ReqBody, ResBody> {
 }
 
 #[cfg(any(feature = "brotli", feature = "zstd", feature = "gzip", feature = "deflate"))]
-async fn decode_body_if_needed(headers: &HeaderMap, body: Incoming) -> Result<HttpBody> {
+async fn decode_body_if_needed(headers: &HeaderMap, body: HttpBody) -> Result<HttpBody> {
     if headers.contains_key(CONTENT_ENCODING) {
         let input_stream = StreamReader::new(
             body.into_data_stream()
@@ -275,7 +289,7 @@ async fn decode_body_if_needed(headers: &HeaderMap, body: Incoming) -> Result<Ht
             _ => Err(DeboaError::Header { message: "Encoding not supported!".to_string() }),
         }
     } else {
-        Ok(HttpBody::incoming(body))
+        Ok(body)
     }
 }
 
