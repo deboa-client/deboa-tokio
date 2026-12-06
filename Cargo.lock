@@ -231,9 +231,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "caramelo"
-version = "0.1.5"
+version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e247f76b452ea82997b120e7c14d5b3e3cd79bda619d906096cee8b85c690987"
+checksum = "ec9ced02f7e7516347d4e328d0cddcf4a45af803c280bb3c2db6e19b20e86d42"
 dependencies = [
  "bytes",
  "http",
@@ -400,9 +400,9 @@ checksum = "d3398c18f4a17fd2b156e19256dfd20666488d5bf9a0d111d3fa8088e12b62ae"
 
 [[package]]
 name = "deboa"
-version = "0.1.7"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff7b9c120d1dd61219cd58d6e31299dcb2bc7142279801bdae9c1290b9ece77b"
+checksum = "8ae39b574d67f2606d8ba1f23fac45ffb2e241ed2fa42aeea76fae06c4ed9bc3"
 dependencies = [
  "async-lock",
  "base64",
@@ -416,6 +416,7 @@ dependencies = [
  "log",
  "regex",
  "serde",
+ "smallvec",
  "tackle",
  "thiserror",
  "url",
@@ -1092,9 +1093,9 @@ dependencies = [
 
 [[package]]
 name = "hyper-body-utils"
-version = "0.1.20"
+version = "0.1.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b935b6f463f6cd1e2df14243c170129fa09f9d46067e5c03cc6c40c7a0c6878"
+checksum = "74715836d50d403a3a0d9c9bfe44b6ef84e1c572fad1c9a8c23fb6db47d84173"
 dependencies = [
  "async-fn-stream",
  "bytes",
@@ -2348,9 +2349,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "smallvec"
-version = "1.16.4"
+version = "1.16.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d0d5d4b1981b8bbbb7aed204cae5726d683d5d6ac7e74ec54122ea28f315e7c8"
+checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
 
 [[package]]
 name = "socket2"

@@ -15,8 +15,8 @@ rust-version = "1.85.0"
 async-compression = "0.4.54"
 async-native-tls-ext = { version = "0.6.0", default-features = false }
 bytes = { version = "1.12.2" }
-caramelo = "0.1.5"
-deboa = { version = "0.1.7" }
+caramelo = "0.1.6"
+deboa = { version = "0.1.8" }
 deboa-test-utils = { path = "deboa-test-utils" }
 deboa-h3 = { version = "0.1.4" }
 deboa-multipart = { version = "0.1.1" }
@@ -35,7 +35,7 @@ hashbrown = "0.17.2"
 http = "1.6.0"
 http-body-util = "0.1"
 hyper = { version = "1.13.0", features = ["client"], default-features = false }
-hyper-body-utils = { version = "0.1.20", default-features = false }
+hyper-body-utils = { version = "0.1.21", default-features = false }
 hyper-util = { version = "0.1.20", features = [
   "client",
   "http1",
