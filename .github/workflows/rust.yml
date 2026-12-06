@@ -46,6 +46,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         protocol: ["http2", "http3"]
         tls: ["native-tls", "rust-tls"]
+        encoding: ["brotli", "deflate", "gzip", "zstd"]
 
     runs-on: ${{ matrix.os }}
     steps:
@@ -64,4 +65,4 @@ jobs:
       - name: Run deboa-tokio tests on ${{ matrix.os }} with ${{ matrix.protocol }} using ${{ matrix.tls }}
         if: (matrix.os != 'windows-latest' && matrix.tls != 'native-tls') || (matrix.os != 'macos-latest' && matrix.tls != 'native-tls')
         run: |
-          cargo nextest run --no-fail-fast --features "${{ matrix.protocol }} ${{ matrix.tls }} ${{ matrix.tls == 'rust-tls' && 'default-rustls-provider' || '' }} ${{ matrix.tls == 'rust-tls' && 'default-rustls-verifier' || '' }} easyhttpmock-vetis-tokio/${{ matrix.protocol }} easyhttpmock-vetis-tokio/rust-tls" --no-default-features
+          cargo nextest run --no-fail-fast --features "${{matrix.encoding}} ${{ matrix.protocol }} ${{ matrix.tls }} ${{ matrix.tls == 'rust-tls' && 'default-rustls-provider' || '' }} ${{ matrix.tls == 'rust-tls' && 'default-rustls-verifier' || '' }} easyhttpmock-vetis-tokio/${{ matrix.protocol }} easyhttpmock-vetis-tokio/rust-tls" --no-default-features

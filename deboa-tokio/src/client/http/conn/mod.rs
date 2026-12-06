@@ -23,8 +23,14 @@ use crate::client::tls::rustls::tcp::connect as tls_connect;
 #[cfg(feature = "http3")]
 use crate::client::tls::rustls::udp::connect as quinn_connect;
 use crate::rt::stream::TokioStream;
-#[cfg(any(feature = "brotli", feature = "zstd", feature = "gzip", feature = "deflate"))]
-use async_compression::tokio::bufread::{BrotliDecoder, GzipDecoder, ZlibDecoder, ZstdDecoder};
+#[cfg(feature = "brotli")]
+use async_compression::tokio::bufread::BrotliDecoder;
+#[cfg(feature = "gzip")]
+use async_compression::tokio::bufread::GzipDecoder;
+#[cfg(feature = "deflate")]
+use async_compression::tokio::bufread::ZlibDecoder;
+#[cfg(feature = "zstd")]
+use async_compression::tokio::bufread::ZstdDecoder;
 use deboa::request::Http1Request;
 #[cfg(feature = "http2")]
 use deboa::request::Http2Request;
@@ -45,7 +51,6 @@ use http::{HeaderMap, Request, Version};
 use http_body_util::BodyExt as _;
 #[cfg(any(feature = "brotli", feature = "zstd", feature = "gzip", feature = "deflate"))]
 use hyper::body::Frame;
-use hyper::body::Incoming;
 use hyper_body_utils::HttpBody;
 use std::{marker::PhantomData, net::IpAddr, time::Duration};
 use tokio::{net::TcpStream, task::JoinHandle};
