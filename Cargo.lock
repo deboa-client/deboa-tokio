@@ -424,9 +424,9 @@ dependencies = [
 
 [[package]]
 name = "deboa-h3"
-version = "0.1.3"
+version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1077eed53485d5bf3f6121c734b08fbdb1ce5b0941a534c9b81880aee6640ba1"
+checksum = "58d5c442850cfaf1f548def46e924c545965d3eed4e924e83d569ceaf1d40817"
 dependencies = [
  "bytes",
  "deboa",
@@ -439,9 +439,9 @@ dependencies = [
 
 [[package]]
 name = "deboa-multipart"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57e6f00ab3be26792ab0969c509b3123f88b83a1fdbf4bfd1334f7b6770cd64f"
+checksum = "54d38eec7ae61b160d23ff2e6b5745fa1fb289339cafea6f9172400b0d9699bb"
 dependencies = [
  "async-lock",
  "async-stream",
@@ -470,9 +470,9 @@ dependencies = [
 
 [[package]]
 name = "deboa-tls"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6ba7255803c2b5723a14f8c0ee3dfd72e00cb986bb996a0f9847ce9a7aa5a07"
+checksum = "7a5e64da7438342bb023b202968c09a1ff980ef954c7976c008f6e870f4f7d37"
 dependencies = [
  "deboa",
  "futures-io",
@@ -524,10 +524,11 @@ dependencies = [
 
 [[package]]
 name = "deboa-ws"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5b930799378ac63a108ca2cb9183a2ddc91130ecdb3e2cd3822be5425f454b81"
+checksum = "3a45e386e85eedb7503ab335aefc4197cc8062dd14807ddfa38f5868a542fe13"
 dependencies = [
+ "async-lock",
  "base64",
  "deboa",
  "http",
@@ -1666,9 +1667,9 @@ dependencies = [
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkcs1"

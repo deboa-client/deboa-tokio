@@ -18,10 +18,10 @@ bytes = { version = "1.12.2" }
 caramelo = "0.1.5"
 deboa = { version = "0.1.7" }
 deboa-test-utils = { path = "deboa-test-utils" }
-deboa-h3 = { version = "0.1.3" }
-deboa-multipart = { version = "0.1.0" }
-deboa-tls = { version = "0.1.0" }
-deboa-ws =  { version = "0.1.0", default-features = false }
+deboa-h3 = { version = "0.1.4" }
+deboa-multipart = { version = "0.1.1" }
+deboa-tls = { version = "0.2.0" }
+deboa-ws =  { version = "0.2.0", default-features = false }
 h3 = { version = "0.0.8", default-features = false }
 h3-quinn = { version = "0.0.10", default-features = false }
 easyhttpmock-vetis-tokio = { version = "0.1.2-beta.5", features = [
