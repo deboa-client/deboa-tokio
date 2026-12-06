@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0](https://github.com/deboa-client/deboa-tokio/compare/v0.1.6...v0.2.0) - 2026-12-06
+
+### Other
+
+- *(deps)* removed ring as crypto provider
+
 ## [0.1.6](https://github.com/deboa-client/deboa-tokio/compare/v0.1.5...v0.1.6) - 2026-12-06
 
 ### Fixed
