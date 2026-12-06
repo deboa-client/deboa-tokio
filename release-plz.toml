@@ -1,3 +1,7 @@
+[workspace]
+publish_all_features = false
+semver_check_features = [["default"]]
+
 [[package]]
 name = "deboa-test-utils"
 release = false
