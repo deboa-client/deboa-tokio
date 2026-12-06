@@ -2061,7 +2061,6 @@ dependencies = [
  "aws-lc-rs",
  "hashbrown 0.15.5",
  "once_cell",
- "ring",
  "rustls-pki-types",
  "rustls-webpki",
  "subtle",
