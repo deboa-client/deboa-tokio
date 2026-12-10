@@ -22,7 +22,7 @@ deboa-h3 = { version = "0.1.4" }
 deboa-multipart = { version = "0.1.1" }
 deboa-tls = { version = "0.2.0" }
 deboa-ws =  { version = "0.2.0", default-features = false }
-h3 = { version = "0.0.8", default-features = false }
+h3 = { version = "0.0.9", default-features = false }
 h3-quinn = { version = "0.0.10", default-features = false }
 easyhttpmock-vetis-tokio = { version = "0.1.2-beta.5", features = [
   "http2",
