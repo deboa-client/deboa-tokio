@@ -53,7 +53,7 @@ rustls = { version = "0.23.48", default-features = false, features = [
   "prefer-post-quantum",
 ] }
 rustls-graviola = { version = "0.4.6" }
-rustls-symcrypt = { version = "0.2.3" }
+rustls-symcrypt = { version = "0.3.0" }
 rustls-native-certs = { version = "0.8.0", default-features = false }
 rustls-pki-types = { version = "1.16.0", default-features = false }
 rustls-platform-verifier = { version = "0.7.0", default-features = false }
