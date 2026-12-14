@@ -9,21 +9,21 @@ repository = "https://github.com/ararog/deboa-tokio"
 homepage = "https://github.com/ararog/deboa"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
-rust-version = "1.85.0"
+rust-version = "1.86.0"
 
 [workspace.dependencies]
 async-compression = "0.4.54"
 async-native-tls-ext = { version = "0.6.0", default-features = false }
 bytes = { version = "1.12.2" }
-caramelo = "0.1.6"
+caramelo = "0.1.7"
 deboa = { version = "0.1.8" }
 deboa-test-utils = { path = "deboa-test-utils" }
 deboa-h3 = { version = "0.1.4" }
 deboa-multipart = { version = "0.1.1" }
 deboa-tls = { version = "0.2.0" }
 deboa-ws =  { version = "0.2.0", default-features = false }
-h3 = { version = "0.0.8", default-features = false }
-h3-quinn = { version = "0.0.10", default-features = false }
+h3 = { version = "0.0.9", default-features = false }
+h3-quinn = { version = "0.0.12", default-features = false }
 easyhttpmock-vetis-tokio = { version = "0.1.2-beta.5", features = [
   "http2",
   "http3",
@@ -34,9 +34,9 @@ futures-util = { version = "0.3.31", default-features = false }
 hashbrown = "0.17.2"
 http = "1.6.0"
 http-body-util = "0.1"
-hyper = { version = "1.13.0", features = ["client"], default-features = false }
+hyper = { version = "1.13.1", features = ["client"], default-features = false }
 hyper-body-utils = { version = "0.1.21", default-features = false }
-hyper-util = { version = "0.1.20", features = [
+hyper-util = { version = "0.1.22", features = [
   "client",
   "http1",
   "tokio",
@@ -45,21 +45,21 @@ log = "0.4.35"
 quinn = { version = "0.11", features = [
   "runtime-tokio",
 ], default-features = false }
-rand = "0.10.4"
+rand = "0.10.5"
 rstest = "0.29.1"
-rustls = { version = "0.23.48", default-features = false, features = [
+rustls = { version = "0.23.49", default-features = false, features = [
   "hashbrown",
   "tls12",
   "prefer-post-quantum",
 ] }
 rustls-graviola = { version = "0.4.6" }
-rustls-symcrypt = { version = "0.2.3" }
+rustls-symcrypt = { version = "0.3.0" }
 rustls-native-certs = { version = "0.8.0", default-features = false }
 rustls-pki-types = { version = "1.16.0", default-features = false }
 rustls-platform-verifier = { version = "0.7.0", default-features = false }
-serde = { version = "1.0.217", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 tackle = { version = "0.1.1" }
-tokio = { version = "1.54.1", features = [
+tokio = { version = "1.54.2", features = [
   "macros",
   "fs",
   "time",
