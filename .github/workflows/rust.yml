@@ -1,4 +1,4 @@
-name: Deboa Unit Tests
+name: Unit Tests
 
 permissions:
   contents: read
@@ -35,6 +35,8 @@ jobs:
 
       - name: Install nextest
         uses: taiki-e/install-action@51c268ee29348c1f87ff4ce6500d09caad05a999
+        with:
+          tool: cargo-nextest
 
       - name: Run all tests
         run: |
@@ -61,6 +63,8 @@ jobs:
 
       - name: Install nextest
         uses: taiki-e/install-action@51c268ee29348c1f87ff4ce6500d09caad05a999
+        with:
+          tool: cargo-nextest
 
       - name: Run deboa-tokio tests on ${{ matrix.os }} with ${{ matrix.protocol }} using ${{ matrix.tls }}
         if: (matrix.os != 'windows-latest' && matrix.tls != 'native-tls') || (matrix.os != 'macos-latest' && matrix.tls != 'native-tls')
