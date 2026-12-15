@@ -8,7 +8,6 @@
             feature = "no-provider",
             feature = "default-rustls-provider",
             feature = "aws-lc-rustls-provider",
-            feature = "ring-rustls-provider",
         ),
         any(
             feature = "default-rustls-verifier",
