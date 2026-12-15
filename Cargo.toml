@@ -16,11 +16,11 @@ async-compression = "0.4.54"
 async-native-tls-ext = { version = "0.6.0", default-features = false }
 bytes = { version = "1.12.2" }
 caramelo = "0.1.7"
-deboa = { version = "0.1.8" }
+deboa = { version = "0.1.9" }
 deboa-test-utils = { path = "deboa-test-utils" }
-deboa-h3 = { version = "0.1.4" }
+deboa-h3 = { version = "0.1.5" }
 deboa-multipart = { version = "0.1.1" }
-deboa-tls = { version = "0.2.0" }
+deboa-tls = { version = "0.2.1" }
 deboa-ws =  { version = "0.2.0", default-features = false }
 h3 = { version = "0.0.9", default-features = false }
 h3-quinn = { version = "0.0.12", default-features = false }
@@ -35,7 +35,7 @@ hashbrown = "0.17.2"
 http = "1.6.0"
 http-body-util = "0.1"
 hyper = { version = "1.13.1", features = ["client"], default-features = false }
-hyper-body-utils = { version = "0.1.21", default-features = false }
+hyper-body-utils = { version = "0.1.22", default-features = false }
 hyper-util = { version = "0.1.22", features = [
   "client",
   "http1",
