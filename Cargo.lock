@@ -440,9 +440,9 @@ dependencies = [
 
 [[package]]
 name = "deboa-multipart"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54d38eec7ae61b160d23ff2e6b5745fa1fb289339cafea6f9172400b0d9699bb"
+checksum = "b85903e6efcc479fdcf7db5b5184e024ced631b24de357159d9c53e63fe4f9bd"
 dependencies = [
  "async-lock",
  "async-stream",
@@ -525,9 +525,9 @@ dependencies = [
 
 [[package]]
 name = "deboa-ws"
-version = "0.2.0"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a45e386e85eedb7503ab335aefc4197cc8062dd14807ddfa38f5868a542fe13"
+checksum = "496289146d840d4ec59893324de4f941cb08246271d518af20d14426b611c58a"
 dependencies = [
  "async-lock",
  "base64",

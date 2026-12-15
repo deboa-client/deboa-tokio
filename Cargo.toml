@@ -19,9 +19,9 @@ caramelo = "0.1.7"
 deboa = { version = "0.1.9" }
 deboa-test-utils = { path = "deboa-test-utils" }
 deboa-h3 = { version = "0.1.5" }
-deboa-multipart = { version = "0.1.1" }
+deboa-multipart = { version = "0.1.2" }
 deboa-tls = { version = "0.2.1" }
-deboa-ws =  { version = "0.2.0", default-features = false }
+deboa-ws =  { version = "0.2.1", default-features = false }
 h3 = { version = "0.0.9", default-features = false }
 h3-quinn = { version = "0.0.12", default-features = false }
 easyhttpmock-vetis-tokio = { version = "0.1.2-beta.5", features = [
